@@ -1,4 +1,4 @@
-// Presida — interactions
+// Presida interactions
 
 // Sticky header
 const header = document.getElementById('siteHeader');
@@ -16,7 +16,7 @@ if (navToggle) {
   );
 }
 
-// Scroll spy — highlight the nav link for the section in view
+// Scroll spy highlights the nav link for the section in view.
 const spyLinks = Array.from(navLinks.querySelectorAll('a[href^="#"]'))
   .filter(a => a.getAttribute('href').length > 1 && !a.closest('.nav-cta'));
 const spyTargets = spyLinks
@@ -54,37 +54,17 @@ document.querySelectorAll('.sample-tab').forEach(tab => {
   });
 });
 
-// Sample request form — opens a prefilled email (no backend required).
-// To switch to a form service later (e.g. Formspree), replace this handler
-// with a POST to your form endpoint.
+// Show a success state after the form service redirects back to the page.
 const form = document.getElementById('sampleForm');
 if (form) {
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const v = id => (document.getElementById(id).value || '').trim();
-    const business = v('f-business'), name = v('f-name'), email = v('f-email');
-    if (!business || !name || !email) {
-      form.reportValidity();
-      return;
-    }
-    const body = [
-      'Hi Ryan,',
-      '',
-      'I\'d like to request a free sample review response.',
-      '',
-      'Business name: ' + business,
-      'Contact name: ' + name,
-      'Email: ' + email,
-      'Website: ' + (v('f-website') || '-'),
-      'Google Business Profile: ' + (v('f-gbp') || '-'),
-      '',
-      'Notes: ' + (v('f-message') || '-')
-    ].join('\n');
-    const subject = 'Free sample request — ' + business;
-    window.location.href = 'mailto:ryan@thepresida.com?subject=' +
-      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    document.getElementById('formSuccess').classList.add('show');
-  });
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('submitted') === '1') {
+    const success = document.getElementById('formSuccess');
+    success.textContent = "Thank you - your request has been sent. We'll reply by email.";
+    success.classList.add('show');
+    form.reset();
+    history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+  }
 }
 
 // Footer year

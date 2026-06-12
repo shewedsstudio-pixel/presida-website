@@ -771,7 +771,11 @@
     <div class="form-card reveal reveal-d1">
       <h3>Request your sample response</h3>
       <p class="form-sub">Takes under a minute. We'll reply by email.</p>
-      <form id="sampleForm" novalidate>
+      <form id="sampleForm" action="https://formsubmit.co/ryan@thepresida.com" method="POST">
+        <input type="hidden" name="_subject" value="Presida free sample request">
+        <input type="hidden" name="_next" value="https://thepresida.com/?submitted=1#contact">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
         <div class="form-grid">
           <div class="form-field">
             <label for="f-business">Business name</label>
