@@ -54,17 +54,118 @@ document.querySelectorAll('.sample-tab').forEach(tab => {
   });
 });
 
-// Show a success state after the form service redirects back to the page.
+// Sample request form
 const form = document.getElementById('sampleForm');
-if (form) {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('submitted') === '1') {
-    const success = document.getElementById('formSuccess');
-    success.textContent = "Thank you - your request has been sent. We'll reply by email.";
-    success.classList.add('show');
-    form.reset();
-    history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+const submitButton = document.getElementById('formSubmitButton');
+const statusMessage = document.getElementById('formSuccess');
+const successModal = document.getElementById('successModal');
+const successModalClose = document.getElementById('successModalClose');
+const successModalAction = document.getElementById('successModalAction');
+const replyToField = document.getElementById('f-replyto');
+
+const showFormMessage = (message, isError) => {
+  if (!statusMessage) return;
+  statusMessage.textContent = message;
+  statusMessage.classList.add('show');
+  statusMessage.classList.toggle('is-error', Boolean(isError));
+};
+
+const clearFormMessage = () => {
+  if (!statusMessage) return;
+  statusMessage.textContent = '';
+  statusMessage.classList.remove('show', 'is-error');
+};
+
+const toggleSuccessModal = open => {
+  if (!successModal) return;
+  successModal.classList.toggle('open', open);
+  successModal.setAttribute('aria-hidden', open ? 'false' : 'true');
+  document.body.classList.toggle('modal-open', open);
+  if (open && successModalAction) {
+    successModalAction.focus();
   }
+};
+
+if (successModal) {
+  const closeSuccessModal = () => toggleSuccessModal(false);
+  successModalClose?.addEventListener('click', closeSuccessModal);
+  successModalAction?.addEventListener('click', closeSuccessModal);
+  successModal.querySelectorAll('[data-close-modal]').forEach(el =>
+    el.addEventListener('click', closeSuccessModal)
+  );
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && successModal.classList.contains('open')) {
+      closeSuccessModal();
+    }
+  });
+}
+
+if (form && submitButton) {
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    clearFormMessage();
+
+    if (!form.reportValidity()) return;
+
+    const emailField = document.getElementById('f-email');
+    if (replyToField && emailField) {
+      replyToField.value = emailField.value.trim();
+    }
+
+    const endpoint = form.action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
+    const formData = new FormData();
+    formData.append('_subject', 'New Presida sample request');
+    formData.append('_template', 'table');
+    formData.append('_replyto', emailField ? emailField.value.trim() : '');
+    formData.append('_honey', (form.querySelector('[name="_honey"]')?.value || '').trim());
+    formData.append('Business name', (document.getElementById('f-business')?.value || '').trim());
+    formData.append('Your name', (document.getElementById('f-name')?.value || '').trim());
+    formData.append('Email', (emailField?.value || '').trim());
+    formData.append('Website', (document.getElementById('f-website')?.value || '').trim());
+    formData.append(
+      'Google Business Profile link',
+      (document.getElementById('f-gbp')?.value || '').trim()
+    );
+    formData.append(
+      'Anything we should know?',
+      (document.getElementById('f-message')?.value || '').trim()
+    );
+
+    submitButton.disabled = true;
+    submitButton.classList.add('is-loading');
+    const defaultButtonHtml = submitButton.innerHTML;
+    submitButton.innerHTML = 'Sending...';
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: formData,
+        headers: { Accept: 'application/json' }
+      });
+
+      if (!response.ok) {
+        throw new Error('Request failed');
+      }
+
+      const result = await response.json();
+      if (!(result.success === true || result.success === 'true')) {
+        throw new Error('Submission rejected');
+      }
+
+      form.reset();
+      clearFormMessage();
+      toggleSuccessModal(true);
+    } catch (error) {
+      showFormMessage(
+        "We couldn't send your request just now. Please try again, or email ryan@thepresida.com.",
+        true
+      );
+    } finally {
+      submitButton.disabled = false;
+      submitButton.classList.remove('is-loading');
+      submitButton.innerHTML = defaultButtonHtml;
+    }
+  });
 }
 
 // Footer year

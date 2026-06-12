@@ -771,38 +771,38 @@
     <div class="form-card reveal reveal-d1">
       <h3>Request your sample response</h3>
       <p class="form-sub">Takes under a minute. We'll reply by email.</p>
-      <form id="sampleForm" action="https://formsubmit.co/ryan@thepresida.com" method="POST">
-        <input type="hidden" name="_subject" value="Presida free sample request">
-        <input type="hidden" name="_next" value="https://thepresida.com/?submitted=1#contact">
+      <form id="sampleForm" action="https://formsubmit.co/ea053e8cdbd51956319cb622205f3ff4" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="New Presida sample request">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_replyto" id="f-replyto" value="">
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
         <div class="form-grid">
           <div class="form-field">
             <label for="f-business">Business name</label>
-            <input type="text" id="f-business" name="business" required placeholder="Your business">
+            <input type="text" id="f-business" name="Business name" required placeholder="Your business">
           </div>
           <div class="form-field">
             <label for="f-name">Your name</label>
-            <input type="text" id="f-name" name="name" required placeholder="First and last name">
+            <input type="text" id="f-name" name="Your name" required placeholder="First and last name">
           </div>
           <div class="form-field full">
             <label for="f-email">Email</label>
-            <input type="email" id="f-email" name="email" required placeholder="you@yourbusiness.com">
+            <input type="email" id="f-email" name="Email" required placeholder="you@yourbusiness.com">
           </div>
           <div class="form-field full">
             <label for="f-website">Website <span class="opt">(optional)</span></label>
-            <input type="url" id="f-website" name="website" placeholder="https://">
+            <input type="url" id="f-website" name="Website" placeholder="https://">
           </div>
           <div class="form-field full">
             <label for="f-gbp">Google Business Profile link <span class="opt">(or just your business name and city)</span></label>
-            <input type="text" id="f-gbp" name="gbp" placeholder="Link to your Google listing">
+            <input type="text" id="f-gbp" name="Google Business Profile link" placeholder="Link to your Google listing">
           </div>
           <div class="form-field full">
             <label for="f-message">Anything we should know? <span class="opt">(optional)</span></label>
             <textarea id="f-message" name="message" rows="3" placeholder="A specific review you'd like us to look at, questions, context…"></textarea>
           </div>
         </div>
-        <button type="submit" class="btn btn-brass form-submit">Request My Free Sample
+        <button type="submit" class="btn btn-brass form-submit" id="formSubmitButton">Request My Free Sample
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="form-success" id="formSuccess">Thank you — your request is ready to send in your email app. If it didn't open, email us directly at ryan@thepresida.com.</div>
@@ -811,6 +811,19 @@
     </div>
   </div>
 </section>
+
+<div class="success-modal" id="successModal" aria-hidden="true">
+  <div class="success-modal-backdrop" data-close-modal></div>
+  <div class="success-modal-card" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+    <button type="button" class="success-modal-close" id="successModalClose" aria-label="Close confirmation">
+      <span aria-hidden="true">x</span>
+    </button>
+    <span class="success-modal-kicker">Request Sent</span>
+    <h3 id="successModalTitle">Your sample request was submitted successfully.</h3>
+    <p>Thank you for reaching out to Presida. We'll review your details and reply by email.</p>
+    <button type="button" class="btn btn-brass success-modal-action" id="successModalAction">Close</button>
+  </div>
+</div>
 
 <!-- ======================= FOOTER ======================= -->
 <footer class="site-footer">
