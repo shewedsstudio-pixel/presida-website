@@ -93,70 +93,79 @@ if (successModal) {
 }
 
 // ---------------------------------------------------------------------------
-// Contact forms — mailto handler
+// Contact forms — FormSubmit.co (AJAX) submission
 //
-// Both intake forms (removal eligibility + response inquiry) open a pre-filled
-// email with a clear, structured subject and body. No external service or
-// backend is used.
+// Both intake forms (removal eligibility + response inquiry) post to the
+// existing, already-active FormSubmit endpoint set in each form's `action`.
+// Honeypot spam protection (_honey), a structured per-form subject, and the
+// shared success modal are all preserved. No API keys are involved.
 //
-// TO CONNECT A REAL FORM SERVICE LATER (e.g. the existing FormSubmit endpoint):
-// replace the `window.location.href = buildMailto(form)` line below with an
-// AJAX POST, e.g.
-//
-//   const res = await fetch('https://formsubmit.co/ajax/ryan@thepresida.com', {
-//     method: 'POST',
-//     headers: { Accept: 'application/json' },
-//     body: new FormData(form)
-//   });
-//
-// and keep the success-modal call. Nothing else needs to change.
+// TO CHANGE PROVIDER LATER: update the `action` URL in contact.html (or swap
+// the fetch() call below). The rest of the flow — validation, honeypot,
+// subject, success modal, error fallback — stays the same.
 // ---------------------------------------------------------------------------
 const PRESIDA_EMAIL = 'ryan@thepresida.com';
 
-const buildMailto = form => {
-  const get = name => (form.querySelector(`[name="${name}"]`)?.value || '').trim();
-  const business = get('business');
-  const subjectPrefix = form.dataset.subject || 'Website inquiry';
-  const subject = subjectPrefix + (business ? ' — ' + business : '');
-
-  let lines;
-  if (form.dataset.intake === 'removal') {
-    lines = [
-      'Free removal eligibility check request',
-      '',
-      'Business name: ' + business,
-      'Review / Business Profile link: ' + get('reviewLink'),
-      'Contact name: ' + get('name'),
-      'Email: ' + get('email'),
-      '',
-      'Situation: ' + (get('message') || '-')
-    ];
-  } else {
-    lines = [
-      'Review response management inquiry',
-      '',
-      'Business name: ' + business,
-      'Website: ' + (get('website') || '-'),
-      'Google Business Profile: ' + (get('gbp') || '-'),
-      'Contact name: ' + get('name'),
-      'Email: ' + get('email'),
-      '',
-      'Message: ' + (get('message') || '-')
-    ];
-  }
-
-  return 'mailto:' + PRESIDA_EMAIL +
-    '?subject=' + encodeURIComponent(subject) +
-    '&body=' + encodeURIComponent(lines.join('\n'));
-};
-
 document.querySelectorAll('form[data-intake]').forEach(form => {
-  form.addEventListener('submit', e => {
+  const submitButton = form.querySelector('button[type="submit"]');
+  const status = form.querySelector('[data-status]');
+
+  const setError = message => {
+    if (!status) return;
+    status.textContent = message;
+    status.classList.add('show', 'is-error');
+  };
+  const clearError = () => {
+    if (!status) return;
+    status.textContent = '';
+    status.classList.remove('show', 'is-error');
+  };
+
+  form.addEventListener('submit', async e => {
     e.preventDefault();
+    clearError();
     if (!form.reportValidity()) return;
-    window.location.href = buildMailto(form);
-    form.reset();
-    toggleSuccessModal(true);
+
+    // Honeypot — if a bot filled the hidden field, silently stop.
+    const honey = form.querySelector('[name="_honey"]');
+    if (honey && honey.value.trim()) { form.reset(); return; }
+
+    // Build a clear, structured subject and reply-to from the entered values.
+    const business = (form.querySelector('[name="Business name"]')?.value || '').trim();
+    const email = (form.querySelector('[name="Email"]')?.value || '').trim();
+    const subjectField = form.querySelector('[name="_subject"]');
+    if (subjectField) subjectField.value = form.dataset.subject + (business ? ' — ' + business : '');
+    const replyField = form.querySelector('[name="_replyto"]');
+    if (replyField) replyField.value = email;
+
+    const endpoint = form.action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
+    const originalLabel = submitButton ? submitButton.innerHTML : '';
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.classList.add('is-loading');
+      submitButton.innerHTML = 'Sending…';
+    }
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form)
+      });
+      if (!res.ok) throw new Error('Request failed');
+      const result = await res.json();
+      if (!(result.success === true || result.success === 'true')) throw new Error('Submission rejected');
+      form.reset();
+      toggleSuccessModal(true);
+    } catch (err) {
+      setError('We couldn’t send that just now. Please try again, or email ' + PRESIDA_EMAIL + '.');
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.classList.remove('is-loading');
+        submitButton.innerHTML = originalLabel;
+      }
+    }
   });
 });
 

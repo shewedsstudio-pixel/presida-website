@@ -75,33 +75,38 @@
         <span class="form-tag">Free Removal Eligibility Check</span>
         <h3>Check a review for removal</h3>
         <p class="form-sub">Send us the review and we'll tell you, within about 24 hours, whether it appears to qualify under Google's policies. Free, no obligation.</p>
-        <form id="removalForm" data-intake="removal" data-subject="Removal eligibility check" novalidate>
+        <form id="removalForm" data-intake="removal" data-subject="Removal eligibility check" action="https://formsubmit.co/ea053e8cdbd51956319cb622205f3ff4" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="Removal eligibility check">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_replyto" value="">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <div class="form-grid">
             <div class="form-field full">
               <label for="rm-business">Business name</label>
-              <input type="text" id="rm-business" name="business" required placeholder="Your business">
+              <input type="text" id="rm-business" name="Business name" required placeholder="Your business">
             </div>
             <div class="form-field full">
               <label for="rm-link">Google review link or Business Profile link</label>
-              <input type="text" id="rm-link" name="reviewLink" required placeholder="Paste the review or your Google listing link">
+              <input type="text" id="rm-link" name="Review or Business Profile link" required placeholder="Paste the review or your Google listing link">
             </div>
             <div class="form-field full">
               <label for="rm-name">Your name</label>
-              <input type="text" id="rm-name" name="name" required placeholder="First and last name">
+              <input type="text" id="rm-name" name="Your name" required placeholder="First and last name">
             </div>
             <div class="form-field full">
               <label for="rm-email">Email</label>
-              <input type="email" id="rm-email" name="email" required placeholder="you@yourbusiness.com">
+              <input type="email" id="rm-email" name="Email" required placeholder="you@yourbusiness.com">
             </div>
             <div class="form-field full">
               <label for="rm-message">Brief description of the situation <span class="opt">(optional)</span></label>
-              <textarea id="rm-message" name="message" rows="3" placeholder="Why does this review seem off? E.g. never a customer, competitor, spam, harassment…"></textarea>
+              <textarea id="rm-message" name="Situation" rows="3" placeholder="Why does this review seem off? E.g. never a customer, competitor, spam, harassment…"></textarea>
             </div>
           </div>
           <button type="submit" class="btn btn-brass form-submit">Request Free Eligibility Check
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <p class="form-fallback">Prefer email? Send the review link to <a href="mailto:ryan@thepresida.com?subject=Removal%20eligibility%20check">ryan@thepresida.com</a>.</p>
+          <div class="form-success" data-status></div>
+          <p class="form-fallback">Prefer email? Write to <a href="mailto:ryan@thepresida.com?subject=Removal%20eligibility%20check">ryan@thepresida.com</a></p>
           <p class="form-micro">No charge for the assessment, and no obligation to proceed. If it doesn't qualify, we'll tell you plainly.</p>
         </form>
       </div>
@@ -111,37 +116,42 @@
         <span class="form-tag">Review Response Management</span>
         <h3>Ask about response plans</h3>
         <p class="form-sub">Tell us about your business and we'll follow up by email — including a free sample response if you'd like to see the quality first.</p>
-        <form id="responseForm" data-intake="response" data-subject="Response management inquiry" novalidate>
+        <form id="responseForm" data-intake="response" data-subject="Response management inquiry" action="https://formsubmit.co/ea053e8cdbd51956319cb622205f3ff4" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="Response management inquiry">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_replyto" value="">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <div class="form-grid">
             <div class="form-field full">
               <label for="rs-business">Business name</label>
-              <input type="text" id="rs-business" name="business" required placeholder="Your business">
+              <input type="text" id="rs-business" name="Business name" required placeholder="Your business">
             </div>
             <div class="form-field full">
               <label for="rs-website">Website <span class="opt">(optional)</span></label>
-              <input type="url" id="rs-website" name="website" placeholder="https://">
+              <input type="url" id="rs-website" name="Website" placeholder="https://">
             </div>
             <div class="form-field full">
               <label for="rs-gbp">Google Business Profile link <span class="opt">(or business name and city)</span></label>
-              <input type="text" id="rs-gbp" name="gbp" placeholder="Link to your Google listing">
+              <input type="text" id="rs-gbp" name="Google Business Profile link" placeholder="Link to your Google listing">
             </div>
             <div class="form-field full">
               <label for="rs-name">Your name</label>
-              <input type="text" id="rs-name" name="name" required placeholder="First and last name">
+              <input type="text" id="rs-name" name="Your name" required placeholder="First and last name">
             </div>
             <div class="form-field full">
               <label for="rs-email">Email</label>
-              <input type="email" id="rs-email" name="email" required placeholder="you@yourbusiness.com">
+              <input type="email" id="rs-email" name="Email" required placeholder="you@yourbusiness.com">
             </div>
             <div class="form-field full">
               <label for="rs-message">Message <span class="opt">(optional)</span></label>
-              <textarea id="rs-message" name="message" rows="3" placeholder="What would you like help with? Any specific reviews or questions…"></textarea>
+              <textarea id="rs-message" name="Message" rows="3" placeholder="What would you like help with? Any specific reviews or questions…"></textarea>
             </div>
           </div>
           <button type="submit" class="btn btn-brass form-submit">Ask About Response Plans
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <p class="form-fallback">Prefer email? Write to <a href="mailto:ryan@thepresida.com?subject=Response%20management%20inquiry">ryan@thepresida.com</a>.</p>
+          <div class="form-success" data-status></div>
+          <p class="form-fallback">Prefer email? Write to <a href="mailto:ryan@thepresida.com?subject=Response%20management%20inquiry">ryan@thepresida.com</a></p>
           <p class="form-micro">No pressure and no sales calls unless you ask. Nothing is posted to your profile without your written approval.</p>
         </form>
       </div>
@@ -156,9 +166,9 @@
     <button type="button" class="success-modal-close" id="successModalClose" aria-label="Close confirmation">
       <span aria-hidden="true">&times;</span>
     </button>
-    <span class="success-modal-kicker">Email Ready</span>
-    <h3 id="successModalTitle">Your message is ready to send.</h3>
-    <p id="successModalBody">We've opened a pre-filled email in your mail app — just press send. If nothing opened, email us directly at ryan@thepresida.com.</p>
+    <span class="success-modal-kicker">Request Sent</span>
+    <h3 id="successModalTitle">Thank you — your request is in.</h3>
+    <p id="successModalBody">We've received your details and will reply by email shortly. Prefer to follow up directly? Email us anytime at ryan@thepresida.com.</p>
     <button type="button" class="btn btn-brass success-modal-action" id="successModalAction">Got it</button>
   </div>
 </div>
