@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Presida</title>
+  <meta name="description" content="Contact Presida. Request a free Google review removal eligibility check, or ask about managed review response plans. We reply by email — nothing is ever posted to your profile without your approval.">
+  <meta name="theme-color" content="#0c1726">
+  <link rel="canonical" href="https://thepresida.com/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Presida">
+  <meta property="og:title" content="Contact — Presida">
+  <meta property="og:description" content="Request a free removal eligibility check or ask about response management plans.">
+  <meta property="og:url" content="https://thepresida.com/contact.html">
+  <meta property="og:image" content="https://thepresida.com/images/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..650;1,9..144,400..650&family=Inter:wght@400..750&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2311203a'/%3E%3Cpath d='M10 23V9h7a5 5 0 0 1 0 10h-4v4z' fill='none' stroke='%23b6925a' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ======================= HEADER ======================= -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="index.html" class="logo" aria-label="Presida home">
+      <span class="logo-mark">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1.5" y="1.5" width="29" height="29" rx="7" stroke="currentColor" stroke-width="2"/>
+          <path d="M11 23V9h6.5a4.75 4.75 0 0 1 0 9.5H14V23" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </span>
+      Presida
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="review-response.html">Review Response</a></li>
+        <li><a href="review-removal.html">Review Removal</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+        <li class="nav-cta"><a href="#removal-form" class="btn btn-brass">Free Eligibility Check</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ======================= PAGE HERO ======================= -->
+<section class="page-hero compact" id="top">
+  <div class="grain" role="presentation"></div>
+  <div class="container">
+    <span class="eyebrow">Contact Presida</span>
+    <h1>Two ways to start — <em>both with no obligation</em></h1>
+    <p class="lead">Send a review for a free removal eligibility check, or ask about managed response plans. We reply by email, and nothing is ever posted to your profile without your approval.</p>
+  </div>
+</section>
+
+<!-- ======================= FORMS ======================= -->
+<section class="section" id="forms">
+  <div class="container">
+    <div class="contact-intro reveal">
+      <span class="eyebrow">Choose Your Request</span>
+      <h2>Which one fits your situation?</h2>
+      <p class="lead" style="margin-left:auto;margin-right:auto;">Not sure? If you have a specific review that may break Google's policies, use the eligibility check. If you want help replying to genuine reviews, use the response inquiry.</p>
+    </div>
+
+    <div class="contact-forms">
+      <!-- ELIGIBILITY CHECK FORM -->
+      <div class="form-card form-stack reveal" id="removal-form">
+        <span class="form-tag">Free Removal Eligibility Check</span>
+        <h3>Check a review for removal</h3>
+        <p class="form-sub">Send us the review and we'll tell you, within about 24 hours, whether it appears to qualify under Google's policies. Free, no obligation.</p>
+        <form id="removalForm" data-intake="removal" data-subject="Removal eligibility check" novalidate>
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="rm-business">Business name</label>
+              <input type="text" id="rm-business" name="business" required placeholder="Your business">
+            </div>
+            <div class="form-field full">
+              <label for="rm-link">Google review link or Business Profile link</label>
+              <input type="text" id="rm-link" name="reviewLink" required placeholder="Paste the review or your Google listing link">
+            </div>
+            <div class="form-field full">
+              <label for="rm-name">Your name</label>
+              <input type="text" id="rm-name" name="name" required placeholder="First and last name">
+            </div>
+            <div class="form-field full">
+              <label for="rm-email">Email</label>
+              <input type="email" id="rm-email" name="email" required placeholder="you@yourbusiness.com">
+            </div>
+            <div class="form-field full">
+              <label for="rm-message">Brief description of the situation <span class="opt">(optional)</span></label>
+              <textarea id="rm-message" name="message" rows="3" placeholder="Why does this review seem off? E.g. never a customer, competitor, spam, harassment…"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-brass form-submit">Request Free Eligibility Check
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="form-fallback">Prefer email? Send the review link to <a href="mailto:ryan@thepresida.com?subject=Removal%20eligibility%20check">ryan@thepresida.com</a>.</p>
+          <p class="form-micro">No charge for the assessment, and no obligation to proceed. If it doesn't qualify, we'll tell you plainly.</p>
+        </form>
+      </div>
+
+      <!-- RESPONSE INQUIRY FORM -->
+      <div class="form-card form-stack reveal reveal-d1" id="response-form">
+        <span class="form-tag">Review Response Management</span>
+        <h3>Ask about response plans</h3>
+        <p class="form-sub">Tell us about your business and we'll follow up by email — including a free sample response if you'd like to see the quality first.</p>
+        <form id="responseForm" data-intake="response" data-subject="Response management inquiry" novalidate>
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="rs-business">Business name</label>
+              <input type="text" id="rs-business" name="business" required placeholder="Your business">
+            </div>
+            <div class="form-field full">
+              <label for="rs-website">Website <span class="opt">(optional)</span></label>
+              <input type="url" id="rs-website" name="website" placeholder="https://">
+            </div>
+            <div class="form-field full">
+              <label for="rs-gbp">Google Business Profile link <span class="opt">(or business name and city)</span></label>
+              <input type="text" id="rs-gbp" name="gbp" placeholder="Link to your Google listing">
+            </div>
+            <div class="form-field full">
+              <label for="rs-name">Your name</label>
+              <input type="text" id="rs-name" name="name" required placeholder="First and last name">
+            </div>
+            <div class="form-field full">
+              <label for="rs-email">Email</label>
+              <input type="email" id="rs-email" name="email" required placeholder="you@yourbusiness.com">
+            </div>
+            <div class="form-field full">
+              <label for="rs-message">Message <span class="opt">(optional)</span></label>
+              <textarea id="rs-message" name="message" rows="3" placeholder="What would you like help with? Any specific reviews or questions…"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-brass form-submit">Ask About Response Plans
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="form-fallback">Prefer email? Write to <a href="mailto:ryan@thepresida.com?subject=Response%20management%20inquiry">ryan@thepresida.com</a>.</p>
+          <p class="form-micro">No pressure and no sales calls unless you ask. Nothing is posted to your profile without your written approval.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SUCCESS MODAL ======================= -->
+<div class="success-modal" id="successModal" aria-hidden="true">
+  <div class="success-modal-backdrop" data-close-modal></div>
+  <div class="success-modal-card" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+    <button type="button" class="success-modal-close" id="successModalClose" aria-label="Close confirmation">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <span class="success-modal-kicker">Email Ready</span>
+    <h3 id="successModalTitle">Your message is ready to send.</h3>
+    <p id="successModalBody">We've opened a pre-filled email in your mail app — just press send. If nothing opened, email us directly at ryan@thepresida.com.</p>
+    <button type="button" class="btn btn-brass success-modal-action" id="successModalAction">Got it</button>
+  </div>
+</div>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1.5" y="1.5" width="29" height="29" rx="7" stroke="currentColor" stroke-width="2"/>
+              <path d="M11 23V9h6.5a4.75 4.75 0 0 1 0 9.5H14V23" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+          </span>
+          Presida
+        </a>
+        <p>Google review reputation care for local businesses where public trust matters. Managed, approval-based responses — and policy-based removal cases through official channels.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="review-response.html">Review Response Management</a></li>
+          <li><a href="review-removal.html">Review Removal Case Service</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="mailto:ryan@thepresida.com">ryan@thepresida.com</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">Presida provides professional review response management and Google review removal case services. Presida does not provide legal, medical, or regulatory advice. All review responses are subject to client approval before posting, and businesses remain responsible for the responses they approve. Presida does not guarantee review removal, star-rating increases, or customer review updates. Review removal decisions rest solely with Google, and Presida submits or supports cases only through Google's official channels. No removal fee is charged unless a review is successfully removed. Presida is not affiliated with Google. Sample reviews and responses shown on this site are fictional examples created for demonstration purposes.</p>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Presida. All rights reserved.</span>
+      <span><a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="terms.html">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

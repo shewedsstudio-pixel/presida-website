@@ -1,0 +1,10 @@
+.vercel
+.claude/
+
+# Local tooling & secrets — never commit
+.env
+.env.*
+*.key
+secrets.*
+tools/.secrets.*
+tools/*.local.*
